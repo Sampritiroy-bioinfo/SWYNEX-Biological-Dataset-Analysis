@@ -3,7 +3,7 @@
 ## Comparative Sequence and Physicochemical Profiling of the Mammalian Oxytocin Receptor Across Contrasting Social Phenotypes
 
 **Internship Program:** SWYNEX Technologies — Bioinformatics Internship  
-**Intern:** Sampriti Roy | B.Sc. Biotechnology, Panskura Banamali College
+**Intern:** Sampriti Roy | B.Sc. Biotechnology
 
 ---
 
@@ -13,6 +13,7 @@
 - **Why This Dataset Was Chosen**
 - **Task 1 — Biological Dataset Selection and Provenance**
 - **Task 2 — Data Cleaning, Physicochemical Profiling, and Homology Analysis**
+- **Task 3 — Statistical Visualization and Scientific Interpretation**
 - **Repository Structure**
 - **Tools and Public Databases**
 - **Author**
@@ -22,7 +23,7 @@
 ## About the Project
 The **Oxytocin Receptor**, encoded by the **OXTR** gene, is a Class A G-protein-coupled receptor expressed in the central nervous system and peripheral tissues. It mediates the neuroendocrine signaling of the hypothalamic nonapeptide hormone **oxytocin**, which regulates social recognition, pair-bonding, maternal care, emotional regulation, and stress response modulation.
 
-This repository hosts the open-access mammalian **OXTR** protein sequence dataset retrieved from the National Center for Biotechnology Information, along with cleaned canonical FASTA sequences, physicochemical property summaries, pairwise sequence homology metrics, and full documentation of data provenance and evolutionary rationale.
+This repository hosts the open-access mammalian **OXTR** protein sequence dataset retrieved from the National Center for Biotechnology Information, along with cleaned canonical FASTA sequences, physicochemical property summaries, pairwise sequence homology metrics, interactive Tableau Public and Microsoft Excel visualizations, and full documentation of data provenance and evolutionary rationale.
 
 ---
 
@@ -113,6 +114,27 @@ All six cleaned sequences were aligned against the Human OXTR reference sequence
 
 ---
 
+## Task 3 — Statistical Visualization and Scientific Interpretation
+
+### 1. Multi-Chart Analytical Dashboard in Tableau Public and Microsoft Excel
+To visually compare evolutionary conservation and membrane physicochemical stability across social and solitary mammals, an interactive multi-chart dashboard was developed in **Tableau Public** — `analysis/OXTR Dashboard.png` — alongside dynamic **Microsoft Excel** summary tables, `AVERAGEIF` group comparisons, `INDEX-MATCH` species lookup cards, Pivot Tables, and charts — `analysis/OXTR_Task3_Visualization.xlsx`:
+
+<img src="analysis/OXTR%20Dashboard.png" alt="Comparative Sequence and Physicochemical Analysis of Oxytocin Receptor Dashboard" width="100%">
+
+- **Visualization 1 — Membrane Residue Balance:** Stacked bar comparison of hydrophobic versus hydrophilic polar residue percentages across all six mammals, confirming a tightly preserved balance of **51.80% to 52.70% hydrophobic** versus **47.30% to 48.20% polar and charged** residues.
+- **Visualization 2 — Evolutionary Conservation:** Horizontal bar ranking of pairwise BLASTp sequence identity against Human OXTR differentiated by social behavior category, highlighting **98.97% identity** in Chimpanzee and **89.04% to 93.03% identity** across Leopard, House Mouse, Bottlenose Dolphin, and Guinea Pig.
+- **Visualization 3 — Physicochemical Profile Scatter Plot:** Two-dimensional mapping of **Aliphatic Index** from **107.33 to 110.39** against **GRAVY Score** from **0.473 to 0.536** across taxonomic orders and social categories, illustrating positive hydropathicity and high thermostability across all mammalian lineages.
+
+### 2. What These Visualizations DO Prove
+- **Strong Evolutionary Conservation of Primary Sequence:** Mammalian OXTR maintains **89.04% to 100.00% sequence identity** with an **E-value of 0.0** across primates, rodents, cetaceans, and carnivores, with sequence divergence restricted mainly to the short N-terminal tail while the seven transmembrane helices and oxytocin-binding pocket remain conserved.
+- **Conserved Membrane-Protein Physicochemical Architecture:** All six orthologs retain nearly identical hydrophobic enrichment near 52%, basic theoretical isoelectric points from 9.22 to 9.63, positive GRAVY scores, and high aliphatic indices, confirming evolutionary constraint to preserve lipid-bilayer insertion and receptor stability.
+
+### 3. What These Visualizations DO NOT Prove
+- **Coding Sequence Conservation Does Not Prove Identical Social Behavior:** High primary sequence similarity does not mean different mammalian species display identical social phenotypes. Notably, the predominantly solitary **Leopard** exhibits **93.03% sequence identity** with Human OXTR — higher than the highly social **Bottlenose Dolphin** at **91.03%** and **House Mouse** at **91.96%**.
+- **Protein Sequence Metrics Do Not Measure Brain Expression or Gene Regulation:** Primary amino acid composition and pairwise homology cannot capture species-specific differences in brain receptor distribution, promoter DNA methylation, transcription factor binding, or neural circuit connectivity that govern social versus solitary behavior.
+
+---
+
 ## Repository Structure
 ```text
 SWYNEX-Biological-Dataset-Analysis/
@@ -127,5 +149,7 @@ SWYNEX-Biological-Dataset-Analysis/
 │   └── cleaned_fasta/
 │       └── OXTR_Cleaned_6Species.fasta
 ├── analysis/
-│   └── OXTR_Task2_Cleaning & Summery.xlsx
+│   ├── OXTR_Task2_Cleaning & Summery.xlsx
+│   ├── OXTR_Task3_Visualization.xlsx
+│   └── OXTR Dashboard.png
 └── README.md
