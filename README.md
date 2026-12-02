@@ -3,7 +3,7 @@
 ## Comparative Sequence and Physicochemical Profiling of the Mammalian Oxytocin Receptor Across Contrasting Social Phenotypes
 
 **Internship Program:** SWYNEX Technologies — Bioinformatics Internship  
-**Intern:** Sampriti Roy | B.Sc. Biotechnology
+**Intern:** Sampriti Roy | B.Sc. Biotechnology | Panskura Banamali College
 
 ---
 
@@ -11,11 +11,13 @@
 - **About the Project**
 - **Research Question**
 - **Why This Dataset Was Chosen**
-- **Task 1 — Biological Dataset Selection and Provenance**
-- **Task 2 — Data Cleaning, Physicochemical Profiling, and Homology Analysis**
-- **Task 3 — Statistical Visualization and Scientific Interpretation**
+- **Biological Dataset Selection and Provenance**
+- **Data Cleaning, Physicochemical Profiling, and Homology Analysis**
+- **Statistical Visualization and Scientific Interpretation**
+- **Final Bioinformatics Report and Study Limitations**
 - **Repository Structure**
 - **Tools and Public Databases**
+- **References**
 - **Author**
 
 ---
@@ -23,12 +25,12 @@
 ## About the Project
 The **Oxytocin Receptor**, encoded by the **OXTR** gene, is a Class A G-protein-coupled receptor expressed in the central nervous system and peripheral tissues. It mediates the neuroendocrine signaling of the hypothalamic nonapeptide hormone **oxytocin**, which regulates social recognition, pair-bonding, maternal care, emotional regulation, and stress response modulation.
 
-This repository hosts the open-access mammalian **OXTR** protein sequence dataset retrieved from the National Center for Biotechnology Information, along with cleaned canonical FASTA sequences, physicochemical property summaries, pairwise sequence homology metrics, interactive Tableau Public and Microsoft Excel visualizations, and full documentation of data provenance and evolutionary rationale.
+This repository hosts the open-access mammalian **OXTR** protein sequence dataset retrieved from the National Center for Biotechnology Information, along with cleaned canonical FASTA sequences, physicochemical property summaries, pairwise sequence homology metrics, interactive Tableau Public and Microsoft Excel visual analytics, and the complete final bioinformatics report.
 
 ---
 
 ## Research Question
-**How conserved are the primary amino acid sequence features and key physicochemical properties including molecular weight, theoretical isoelectric point, instability index, aliphatic index, and hydrophobic versus hydrophilic amino acid composition of the Oxytocin Receptor across mammalian species exhibiting contrasting social structures?**
+**How conserved are the primary amino acid sequence features and key physicochemical properties — including molecular weight, theoretical isoelectric point, instability index, aliphatic index, and hydrophobic versus hydrophilic amino acid composition — of the Oxytocin Receptor across mammalian species exhibiting contrasting social structures?**
 
 ---
 
@@ -40,9 +42,8 @@ This repository hosts the open-access mammalian **OXTR** protein sequence datase
 
 ---
 
-## Task 1 — Biological Dataset Selection and Provenance
+## Biological Dataset Selection and Provenance
 
-- **Workflow Step:** Retrieved mammalian OXTR protein batch records in FASTA format from NCBI Protein, verified RefSeq accession identifiers and exact amino acid sequence lengths, and documented dataset provenance and research scope.
 - **Primary Public Repository:** National Center for Biotechnology Information — NCBI Protein and RefSeq Databases
 - **Repository Web Portal:** https://www.ncbi.nlm.nih.gov/protein/
 - **File Format:** Standard Multi-FASTA amino acid sequence files with `.fasta` extension
@@ -70,7 +71,7 @@ Because NCBI Protein batch downloads include multiple predicted isoforms and rel
 
 ---
 
-## Task 2 — Data Cleaning, Physicochemical Profiling, and Homology Analysis
+## Data Cleaning, Physicochemical Profiling, and Homology Analysis
 
 ### 1. Sequence Quality Verification and Cleaning Workflow
 - Filtered out all 17 redundant, truncated, and non-target records to retain one canonical full-length OXTR sequence per target species.
@@ -80,19 +81,19 @@ Because NCBI Protein batch downloads include multiple predicted isoforms and rel
 ### 2. Physicochemical Characterization via ExPASy ProtParam
 All six cleaned sequences were analyzed using **ExPASy ProtParam** and summarized statistically in Microsoft Excel:
 
-| Species | RefSeq Accession | Length | Molecular Weight Da | Theoretical pI | Asp and Glu Count | Arg and Lys Count | Instability Index | Stability Status | Aliphatic Index | GRAVY Score | Hydrophobic Residues Percent |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Human** — *Homo sapiens* | `NP_000907.2` | 389 aa | 42771.57 | 9.63 | 20 | 39 | 40.18 | Unstable | 109.67 | 0.520 | 52.70% |
-| **Chimpanzee** — *Pan troglodytes* | `XP_016795834.1` | 389 aa | 42833.64 | 9.63 | 20 | 39 | 40.04 | Unstable | 109.15 | 0.524 | 52.70% |
-| **House Mouse** — *Mus musculus* | `NP_001074616.1` | 388 aa | 42804.68 | 9.63 | 20 | 39 | 43.17 | Unstable | 110.39 | 0.533 | 51.80% |
-| **Guinea Pig** — *Cavia porcellus* | `XP_013001788.1` | 390 aa | 43290.00 | 9.38 | 22 | 37 | 40.73 | Unstable | 107.33 | 0.473 | 51.80% |
-| **Leopard** — *Panthera pardus* | `XP_019283838.2` | 388 aa | 42717.37 | 9.55 | 20 | 37 | 37.51 | Stable | 108.14 | 0.500 | 51.80% |
-| **Bottlenose Dolphin** — *Tursiops truncatus* | `XP_019800237.1` | 391 aa | 43019.87 | 9.22 | 24 | 38 | 39.19 | Stable | 109.34 | 0.536 | 52.40% |
-| **Mean Across 6 Species** | — | **389.17 aa** | **42906.19** | **9.51** | **21.00** | **38.17** | **40.14** | — | **109.00** | **0.514** | **52.20%** |
-| **Standard Deviation** | — | **1.17 aa** | **214.28** | **0.17** | **1.67** | **0.98** | **1.86** | — | **1.10** | **0.024** | **0.45%** |
+| Species | RefSeq Accession | Length | Molecular Weight Da | Theoretical pI | Asp and Glu Count | Arg and Lys Count | Instability Index | Stability Status | Aliphatic Index | GRAVY Score | Hydrophobic Residues Percent | Hydrophilic Residues Percent |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Human** — *Homo sapiens* | `NP_000907.2` | 389 aa | 42771.57 | 9.63 | 20 | 39 | 40.18 | Unstable | 109.67 | 0.520 | 52.70% | 47.30% |
+| **Chimpanzee** — *Pan troglodytes* | `XP_016795834.1` | 389 aa | 42833.64 | 9.63 | 20 | 39 | 40.04 | Unstable | 109.15 | 0.524 | 52.70% | 47.30% |
+| **House Mouse** — *Mus musculus* | `NP_001074616.1` | 388 aa | 42804.68 | 9.63 | 20 | 39 | 43.17 | Unstable | 110.39 | 0.533 | 51.80% | 48.20% |
+| **Guinea Pig** — *Cavia porcellus* | `XP_013001788.1` | 390 aa | 43290.00 | 9.38 | 22 | 37 | 40.73 | Unstable | 107.33 | 0.473 | 51.80% | 48.20% |
+| **Leopard** — *Panthera pardus* | `XP_019283838.2` | 388 aa | 42717.37 | 9.55 | 20 | 37 | 37.51 | Stable | 108.14 | 0.500 | 51.80% | 48.20% |
+| **Bottlenose Dolphin** — *Tursiops truncatus* | `XP_019800237.1` | 391 aa | 43019.87 | 9.22 | 24 | 38 | 39.19 | Stable | 109.34 | 0.536 | 52.40% | 47.60% |
+| **Mean Across 6 Species** | — | **389.17 aa** | **42906.19** | **9.51** | **21.00** | **38.17** | **40.14** | — | **109.00** | **0.514** | **52.20%** | **47.80%** |
+| **Standard Deviation** | — | **1.17 aa** | **214.28** | **0.17** | **1.67** | **0.98** | **1.86** | — | **1.10** | **0.024** | **0.45%** | **0.45%** |
 
 **Key Physicochemical Observations:**
-- **Membrane-Bound Hydrophobicity:** All six orthologs show consistently positive GRAVY scores from **0.473 to 0.536** and high hydrophobic amino acid proportions from **51.80% to 52.70%**, reflecting the seven hydrophobic transmembrane alpha-helices required for membrane integration as a Class A GPCR.
+- **Membrane-Bound Hydrophobicity:** All six orthologs show consistently positive GRAVY scores from **0.473 to 0.536** and a tightly conserved balance of **51.80% to 52.70% hydrophobic** versus **47.30% to 48.20% hydrophilic** amino acids, reflecting the seven hydrophobic transmembrane alpha-helices required for phospholipid bilayer integration as a Class A GPCR.
 - **Basic Isoelectric Point:** Theoretical pI values remain tightly basic across all mammals from **9.22 to 9.63** due to an excess of positively charged Arg and Lys residues over negatively charged Asp and Glu residues, supporting electrostatic interactions at intracellular G-protein coupling loops.
 - **High Thermal Stability:** Aliphatic index values range from **107.33 to 110.39**, indicating strong structural thermostability across diverse mammalian body temperatures.
 
@@ -110,28 +111,39 @@ All six cleaned sequences were aligned against the Human OXTR reference sequence
 
 **Key Homology Observations:**
 - All mammalian orthologs achieved an **E-value of 0.0** and **Max Scores between 650 and 786**, confirming high evolutionary conservation of OXTR across mammalian orders.
-- Query coverage is **100%** in primates and dolphin and **96%** in rodents and leopard, demonstrating that minor sequence variation is localized to the N-terminal extracellular tail while the core transmembrane and ligand-binding domains remain strongly conserved.
+- Query coverage is **100%** in primates and dolphin and **96%** in rodents and leopard, demonstrating in the NCBI BLASTp Graphical Summary that minor sequence variation is localized to the N-terminal extracellular tail while the core transmembrane and ligand-binding domains remain strongly conserved.
 
 ---
 
-## Task 3 — Statistical Visualization and Scientific Interpretation
+## Statistical Visualization and Scientific Interpretation
 
 ### 1. Multi-Chart Analytical Dashboard in Tableau Public and Microsoft Excel
 To visually compare evolutionary conservation and membrane physicochemical stability across social and solitary mammals, an interactive multi-chart dashboard was developed in **Tableau Public** — `analysis/OXTR Dashboard.png` — alongside dynamic **Microsoft Excel** summary tables, `AVERAGEIF` group comparisons, `INDEX-MATCH` species lookup cards, Pivot Tables, and charts — `analysis/OXTR_Task3_Visualization.xlsx`:
 
 <img src="analysis/OXTR%20Dashboard.png" alt="Comparative Sequence and Physicochemical Analysis of Oxytocin Receptor Dashboard" width="100%">
 
-- **Visualization 1 — Membrane Residue Balance:** Stacked bar comparison of hydrophobic versus hydrophilic polar residue percentages across all six mammals, confirming a tightly preserved balance of **51.80% to 52.70% hydrophobic** versus **47.30% to 48.20% polar and charged** residues.
+- **Visualization 1 — Membrane Residue Balance:** Stacked bar comparison of hydrophobic versus hydrophilic residue percentages across all six mammals, confirming a tightly preserved balance of **51.80% to 52.70% hydrophobic** versus **47.30% to 48.20% hydrophilic** amino acids.
 - **Visualization 2 — Evolutionary Conservation:** Horizontal bar ranking of pairwise BLASTp sequence identity against Human OXTR differentiated by social behavior category, highlighting **98.97% identity** in Chimpanzee and **89.04% to 93.03% identity** across Leopard, House Mouse, Bottlenose Dolphin, and Guinea Pig.
 - **Visualization 3 — Physicochemical Profile Scatter Plot:** Two-dimensional mapping of **Aliphatic Index** from **107.33 to 110.39** against **GRAVY Score** from **0.473 to 0.536** across taxonomic orders and social categories, illustrating positive hydropathicity and high thermostability across all mammalian lineages.
 
 ### 2. What These Visualizations DO Prove
 - **Strong Evolutionary Conservation of Primary Sequence:** Mammalian OXTR maintains **89.04% to 100.00% sequence identity** with an **E-value of 0.0** across primates, rodents, cetaceans, and carnivores, with sequence divergence restricted mainly to the short N-terminal tail while the seven transmembrane helices and oxytocin-binding pocket remain conserved.
-- **Conserved Membrane-Protein Physicochemical Architecture:** All six orthologs retain nearly identical hydrophobic enrichment near 52%, basic theoretical isoelectric points from 9.22 to 9.63, positive GRAVY scores, and high aliphatic indices, confirming evolutionary constraint to preserve lipid-bilayer insertion and receptor stability.
+- **Conserved Membrane-Protein Physicochemical Architecture:** All six orthologs retain nearly identical hydrophobic enrichment near 52.20%, basic theoretical isoelectric points from 9.22 to 9.63, positive GRAVY scores, and high aliphatic indices, confirming evolutionary constraint to preserve lipid-bilayer insertion and receptor stability.
 
 ### 3. What These Visualizations DO NOT Prove
 - **Coding Sequence Conservation Does Not Prove Identical Social Behavior:** High primary sequence similarity does not mean different mammalian species display identical social phenotypes. Notably, the predominantly solitary **Leopard** exhibits **93.03% sequence identity** with Human OXTR — higher than the highly social **Bottlenose Dolphin** at **91.03%** and **House Mouse** at **91.96%**.
 - **Protein Sequence Metrics Do Not Measure Brain Expression or Gene Regulation:** Primary amino acid composition and pairwise homology cannot capture species-specific differences in brain receptor distribution, promoter DNA methylation, transcription factor binding, or neural circuit connectivity that govern social versus solitary behavior.
+
+---
+
+## Final Bioinformatics Report and Study Limitations
+
+The complete formatted Word deliverable — **`report/SWYNEX_Final_Bioinformatics_Report_OXTR.docx`** — consolidates the full research question, materials and computational methods, statistical tables, embedded NCBI BLASTp Graphical Summary, Tableau Public dashboard, critical interpretation, study limitations, and references.
+
+### Key Study Limitations
+1. **Small Taxonomic Sample Size:** Evaluating six mammalian orthologs with a single solitary carnivore benchmark restricts statistical power for formal clade-wide hypothesis testing; expanding future datasets to 20 or more mammalian species would strengthen phylogenetic comparisons.
+2. **Reliance on Predicted RefSeq Annotations:** While Human and House Mouse sequences represent experimentally curated `NP_` entries, the remaining four species rely on automated genome annotation models — `XP_` — which may contain minor N-terminal exon-boundary variations.
+3. **Absence of Non-Coding Regulatory and Transcriptomic Data:** Species-specific social behavior depends heavily on cis-regulatory promoter variation, CpG island methylation, and forebrain receptor expression levels rather than coding sequence differences alone.
 
 ---
 
@@ -152,4 +164,34 @@ SWYNEX-Biological-Dataset-Analysis/
 │   ├── OXTR_Task2_Cleaning & Summery.xlsx
 │   ├── OXTR_Task3_Visualization.xlsx
 │   └── OXTR Dashboard.png
+├── report/
+│   └── SWYNEX_Final_Bioinformatics_Report_OXTR.docx
 └── README.md
+```
+
+---
+
+## Tools and Public Databases
+- **Public Sequence Databases:** NCBI Gene and NCBI Protein RefSeq — https://www.ncbi.nlm.nih.gov/
+- **Sequence Similarity and Homology Search:** NCBI BLASTp — https://blast.ncbi.nlm.nih.gov/
+- **Physicochemical and Amino Acid Composition Analysis:** ExPASy ProtParam — https://web.expasy.org/protparam/
+- **Statistical Summary and Data Modeling:** Microsoft Excel — Descriptive Statistics, `AVERAGEIF`, `INDEX-MATCH`, Pivot Tables, and Charts
+- **Interactive Data Visualization:** Tableau Public
+- **Final Report Documentation:** Microsoft Word
+
+---
+
+## References
+1. Gimpl, G., and Fahrenholz, F. — 2001 — The oxytocin receptor system: structure, function, and regulation. *Physiological Reviews*, 81, 629–683.
+2. Donaldson, Z. R., and Young, L. J. — 2008 — Oxytocin, vasopressin, and the neurogenetics of sociality. *Science*, 322, 900–904.
+3. Sayers, E. W., et al. — 2024 — Database resources of the National Center for Biotechnology Information. *Nucleic Acids Research*, 52, D33–D43.
+4. Gasteiger, E., et al. — 2005 — Protein Identification and Analysis Tools on the ExPASy Server. *The Proteomics Protocols Handbook*, 571–607.
+5. Altschul, S. F., et al. — 1990 — Basic local alignment search tool. *Journal of Molecular Biology*, 215, 403–410.
+6. Jurek, B., and Neumann, I. D. — 2018 — The oxytocin receptor: from intracellular signaling to behavior. *Physiological Reviews*, 98, 1805–1908.
+
+---
+
+## Author
+**Sampriti Roy**  
+B.Sc. Biotechnology
+Bioinformatics Intern | SWYNEX Technologies
