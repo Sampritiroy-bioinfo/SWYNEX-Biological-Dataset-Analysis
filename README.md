@@ -2,8 +2,8 @@
 
 ## Comparative Sequence and Physicochemical Profiling of the Mammalian Oxytocin Receptor Across Contrasting Social Phenotypes
 
-**Internship Program:** SWYNEX Technologies — Bioinformatics Internship  
-**Intern:** Sampriti Roy | B.Sc. Biotechnology | Panskura Banamali College
+**Internship Program:** SWYNEX Technologies — Remote Bioinformatics Internship  
+**Intern:** Sampriti Roy | B.Sc. Biotechnology, Panskura Banamali College
 
 ---
 
@@ -47,21 +47,22 @@ This repository hosts the open-access mammalian **OXTR** protein sequence datase
 - **Primary Public Repository:** National Center for Biotechnology Information — NCBI Protein and RefSeq Databases
 - **Repository Web Portal:** https://www.ncbi.nlm.nih.gov/protein/
 - **File Format:** Standard Multi-FASTA amino acid sequence files with `.fasta` extension
-- **Total Raw Dataset Size:** **6 multi-FASTA files** containing **23 total protein sequence records** downloaded directly from NCBI Protein searches.
-- **Primary Analysis Dataset Size:** **6 canonical mammalian OXTR ortholog sequences** — one representative full-length sequence per target species, ranging from **388 to 391 amino acids** in length.
+- **Total Raw Input Dataset:** **6 multi-FASTA files** containing **23 total protein sequence records** downloaded directly from NCBI Protein searches.
+- **Cleaned Output Dataset:** **6 canonical mammalian OXTR ortholog sequences** — one representative full-length sequence per target species, ranging from **388 to 391 amino acids** in length.
 
-### Target Mammalian OXTR Orthologs — Primary Analysis Set
+### Table 1 — Dataset Input-to-Output Cleaning Audit and Primary Ortholog Panel
 
-| S/N | Common Name | Scientific Name | Known Behavioral Trait Used for Selection | Selected RefSeq Accession ID | Sequence Length | Raw File Name and Isoform Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Human** | *Homo sapiens* | Highly social primate; reference benchmark | `NP_000907.2` | **389 aa** | `OXTR_Human.fasta` — Canonical isoform; identical sequence to isoforms `NP_001341582.1` through `NP_001341585.1` |
-| 2 | **Chimpanzee** | *Pan troglodytes* | Close hominid relative with complex sociality | `XP_016795834.1` | **389 aa** | `OXTR_Chimpanzee.fasta` — Identical amino acid sequence to isoform `XP_063661372.1` |
-| 3 | **House Mouse** | *Mus musculus* | Social and maternal rodent model organism | `NP_001074616.1` | **388 aa** | `OXTR_House Mouse.fasta` — Canonical isoform 1; identical sequence to isoform X1 `XP_036021816.1` |
-| 4 | **Guinea Pig** | *Cavia porcellus* | Social caviomorph rodent model | `XP_013001788.1` | **390 aa** | `OXTR_Guinea Pig.fasta` — Isoform X2 matching canonical mammalian receptor length |
-| 5 | **Leopard** | *Panthera pardus* | Predominantly solitary carnivore; behavioral contrast | `XP_019283838.2` | **388 aa** | `OXTR_Leopard.fasta` — Identical amino acid sequence to isoform `XP_019283837.2` |
-| 6 | **Bottlenose Dolphin** | *Tursiops truncatus* | Marine mammal with high social intelligence | `XP_019800237.1` | **391 aa** | `OXTR_Dolphin.fasta` — Single full-length predicted RefSeq record |
+| No. | Common Name | Scientific Name | Behavioral Ecology | Raw Input File | Raw Input Records | Filtered Out | Retained Output | Retained RefSeq ID | Length |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
+| 1 | **Human** | *Homo sapiens* | Highly social primate benchmark | `OXTR_Human.fasta` | 7 | 6 | 1 | `NP_000907.2` | **389 aa** |
+| 2 | **Chimpanzee** | *Pan troglodytes* | Close hominid relative with complex sociality | `OXTR_Chimpanzee.fasta` | 3 | 2 | 1 | `XP_016795834.1` | **389 aa** |
+| 3 | **House Mouse** | *Mus musculus* | Social and maternal rodent model | `OXTR_House Mouse.fasta` | 4 | 3 | 1 | `NP_001074616.1` | **388 aa** |
+| 4 | **Guinea Pig** | *Cavia porcellus* | Social caviomorph rodent model | `OXTR_Guinea Pig.fasta` | 2 | 1 | 1 | `XP_013001788.1` | **390 aa** |
+| 5 | **Leopard** | *Panthera pardus* | Predominantly solitary carnivore | `OXTR_Leopard.fasta` | 6 | 5 | 1 | `XP_019283838.2` | **388 aa** |
+| 6 | **Bottlenose Dolphin** | *Tursiops truncatus* | Marine mammal with high social intelligence | `OXTR_Dolphin.fasta` | 1 | 0 | 1 | `XP_019800237.1` | **391 aa** |
+| — | **Total Across 6 Species** | — | **5 Social and 1 Solitary Species** | **6 Multi-FASTA Files** | **23** | **17** | **6** | **6 Canonical ORFs** | **388–391 aa** |
 
-### Raw Batch Records Filtered During Data Cleaning
+### Breakdown of the 17 Filtered Raw Batch Records
 Because NCBI Protein batch downloads include multiple predicted isoforms and related search hits, **17 redundant or non-target records** across the 6 raw FASTA files were cataloged and removed:
 
 - **Redundant or Extended Isoforms — 8 records:** Human `NP_001341582.1`, `NP_001341583.1`, `NP_001341584.1`, and `NP_001341585.1` at 389 aa each; Chimpanzee `XP_063661372.1` at 389 aa; Mouse `XP_036021816.1` at 388 aa; Guinea Pig extended isoform X1 `XP_003464143.2` at 414 aa; and Leopard `XP_019283837.2` at 388 aa.
@@ -78,10 +79,10 @@ Because NCBI Protein batch downloads include multiple predicted isoforms and rel
 - Verified that all 6 retained sequences start with an initiator Methionine residue `M`, contain zero ambiguous or stop characters, and maintain uniform full-length open reading frames between 388 and 391 amino acids.
 - Standardized all FASTA headers and compiled the cleaned dataset in `data/cleaned_fasta/OXTR_Cleaned_6Species.fasta`.
 
-### 2. Physicochemical Characterization via ExPASy ProtParam
-All six cleaned sequences were analyzed using **ExPASy ProtParam** and summarized statistically in Microsoft Excel:
+### 2. Table 2 — Physicochemical Characterization Outputs via ExPASy ProtParam and Microsoft Excel
+Each cleaned amino acid sequence was evaluated using **ExPASy ProtParam** and summarized across all six species using dynamic descriptive statistics formulas in Microsoft Excel:
 
-| Species | RefSeq Accession | Length | Molecular Weight Da | Theoretical pI | Asp and Glu Count | Arg and Lys Count | Instability Index | Stability Status | Aliphatic Index | GRAVY Score | Hydrophobic Residues Percent | Hydrophilic Residues Percent |
+| Species | RefSeq ID | Length | Molecular Weight Da | Theoretical pI | Asp and Glu Count | Arg and Lys Count | Instability Index | Stability Status | Aliphatic Index | GRAVY Score | Hydrophobic Percent | Hydrophilic Percent |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Human** — *Homo sapiens* | `NP_000907.2` | 389 aa | 42771.57 | 9.63 | 20 | 39 | 40.18 | Unstable | 109.67 | 0.520 | 52.70% | 47.30% |
 | **Chimpanzee** — *Pan troglodytes* | `XP_016795834.1` | 389 aa | 42833.64 | 9.63 | 20 | 39 | 40.04 | Unstable | 109.15 | 0.524 | 52.70% | 47.30% |
@@ -91,27 +92,41 @@ All six cleaned sequences were analyzed using **ExPASy ProtParam** and summarize
 | **Bottlenose Dolphin** — *Tursiops truncatus* | `XP_019800237.1` | 391 aa | 43019.87 | 9.22 | 24 | 38 | 39.19 | Stable | 109.34 | 0.536 | 52.40% | 47.60% |
 | **Mean Across 6 Species** | — | **389.17 aa** | **42906.19** | **9.51** | **21.00** | **38.17** | **40.14** | — | **109.00** | **0.514** | **52.20%** | **47.80%** |
 | **Standard Deviation** | — | **1.17 aa** | **214.28** | **0.17** | **1.67** | **0.98** | **1.86** | — | **1.10** | **0.024** | **0.45%** | **0.45%** |
+| **Minimum** | — | **388.00 aa** | **42717.37** | **9.22** | **20.00** | **37.00** | **37.51** | — | **107.33** | **0.473** | **51.80%** | **47.30%** |
+| **Maximum** | — | **391.00 aa** | **43290.00** | **9.63** | **24.00** | **39.00** | **43.17** | — | **110.39** | **0.536** | **52.70%** | **48.20%** |
 
 **Key Physicochemical Observations:**
 - **Membrane-Bound Hydrophobicity:** All six orthologs show consistently positive GRAVY scores from **0.473 to 0.536** and a tightly conserved balance of **51.80% to 52.70% hydrophobic** versus **47.30% to 48.20% hydrophilic** amino acids, reflecting the seven hydrophobic transmembrane alpha-helices required for phospholipid bilayer integration as a Class A GPCR.
 - **Basic Isoelectric Point:** Theoretical pI values remain tightly basic across all mammals from **9.22 to 9.63** due to an excess of positively charged Arg and Lys residues over negatively charged Asp and Glu residues, supporting electrostatic interactions at intracellular G-protein coupling loops.
-- **High Thermal Stability:** Aliphatic index values range from **107.33 to 110.39**, indicating strong structural thermostability across diverse mammalian body temperatures.
+- **Thermal and Membrane Stability:** Aliphatic index values range from **107.33 to 110.39**, confirming strong structural thermostability across mammalian body temperatures. While Instability Index values cluster near the 40.0 heuristic threshold — classifying Leopard at 37.51 and Bottlenose Dolphin at 39.19 as in-vitro Stable and primate and rodent orthologs from 40.04 to 43.17 as borderline Unstable — ExPASy ProtParam's instability formula was calibrated primarily on soluble cytoplasmic proteins rather than integral membrane GPCRs stabilized inside lipid bilayers.
 
-### 3. Pairwise Sequence Homology Against Human OXTR via NCBI BLASTp
-All six cleaned sequences were aligned against the Human OXTR reference sequence `NP_000907.2` using NCBI BLASTp:
+### 3. Table 3 — Social Versus Solitary Group Comparison via Excel AVERAGEIF
+Grouping the cleaned orthologs by behavioral category using `COUNTIF` and `AVERAGEIF` in Microsoft Excel compares mean biophysical and sequence conservation outputs across social and solitary lineages:
 
-| Subject Species | RefSeq Accession | Subject Length | Max Score | Query Cover | E-value | Percent Identity | Evolutionary Conservation Note |
+| Social Category | Species Count | Mean Length | Mean Molecular Weight Da | Mean Theoretical pI | Mean Instability Index | Mean Aliphatic Index | Mean GRAVY Score | Mean Hydrophobic Percent | Mean BLASTp Identity |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Social Mammals** | 5 | 389.40 aa | 42944.01 | 9.50 | 40.66 | 109.18 | 0.517 | 52.28% | 94.20% |
+| **Solitary Mammal** | 1 | 388.00 aa | 42717.37 | 9.55 | 37.51 | 108.14 | 0.500 | 51.80% | 93.03% |
+
+*Note: Because the solitary category comprises a single carnivore benchmark — Leopard — these group values serve as descriptive comparative baselines rather than inferential statistical hypothesis tests.*
+
+### 4. Table 4 — Pairwise Sequence Homology Outputs via NCBI BLASTp
+All six cleaned sequences were aligned against the Human OXTR reference sequence `NP_000907.2` using NCBI BLASTp — Search RID `FKZAST7V114` — and ranked by descending Max Score to match the Graphical Summary alignment bars:
+
+| Subject Species | RefSeq Accession | Subject Length | Max Score | Query Cover | E-value | Percent Identity | Conservation Tier and Domain Note |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Human** — *Homo sapiens* | `NP_000907.2` | 389 aa | 786 | 100% | 0.0 | 100.00% | Self-alignment baseline reference |
-| **Chimpanzee** — *Pan troglodytes* | `XP_016795834.1` | 389 aa | 781 | 100% | 0.0 | 98.97% | Closest primate ortholog |
-| **Leopard** — *Panthera pardus* | `XP_019283838.2` | 388 aa | 650 | 96% | 0.0 | 93.03% | Solitary carnivore ortholog |
-| **House Mouse** — *Mus musculus* | `NP_001074616.1` | 388 aa | 659 | 96% | 0.0 | 91.96% | Social rodent model ortholog |
-| **Bottlenose Dolphin** — *Tursiops truncatus* | `XP_019800237.1` | 391 aa | 693 | 100% | 0.0 | 91.03% | Social marine mammal ortholog |
-| **Guinea Pig** — *Cavia porcellus* | `XP_013001788.1` | 390 aa | 674 | 96% | 0.0 | 89.04% | Caviomorph rodent ortholog |
+| **Human** — *Homo sapiens* | `NP_000907.2` | 389 aa | 786 | 100% | 0.0 | 100.00% | Very High — Self-alignment reference benchmark |
+| **Chimpanzee** — *Pan troglodytes* | `XP_016795834.1` | 389 aa | 781 | 100% | 0.0 | 98.97% | Very High — Full-length primate conservation |
+| **Bottlenose Dolphin** — *Tursiops truncatus* | `XP_019800237.1` | 391 aa | 693 | 100% | 0.0 | 91.03% | High — Full-length cetacean alignment |
+| **Guinea Pig** — *Cavia porcellus* | `XP_013001788.1` | 390 aa | 674 | 96% | 0.0 | 89.04% | Moderate — C-terminal cytoplasmic tail truncation |
+| **House Mouse** — *Mus musculus* | `NP_001074616.1` | 388 aa | 659 | 96% | 0.0 | 91.96% | High — C-terminal cytoplasmic tail truncation |
+| **Leopard** — *Panthera pardus* | `XP_019283838.2` | 388 aa | 650 | 96% | 0.0 | 93.03% | High — C-terminal cytoplasmic tail truncation |
+| **Mean Across 6 Species** | — | **389.17 aa** | **707.17** | **98.00%** | **0.0** | **94.01%** | **All alignments exceed Max Score 650** |
+| **Standard Deviation** | — | **1.17 aa** | **60.92** | **2.19%** | **0.0** | **4.45%** | **Consistent E-value of 0.0 across orders** |
 
 **Key Homology Observations:**
-- All mammalian orthologs achieved an **E-value of 0.0** and **Max Scores between 650 and 786**, confirming high evolutionary conservation of OXTR across mammalian orders.
-- Query coverage is **100%** in primates and dolphin and **96%** in rodents and leopard, demonstrating in the NCBI BLASTp Graphical Summary that minor sequence variation is localized to the N-terminal extracellular tail while the core transmembrane and ligand-binding domains remain strongly conserved.
+- All mammalian orthologs achieved an **E-value of 0.0** and **Max Scores between 650 and 786**, confirming strong evolutionary conservation of OXTR across mammalian orders.
+- In the **NCBI BLASTp Graphical Summary**, all six red alignment bars begin flush at **residue 1 — the N-terminus**. Human, Chimpanzee, and Bottlenose Dolphin span **100%** of the query sequence, whereas Guinea Pig, House Mouse, and Leopard terminate ~15 residues early on the right edge at **96% query cover** due to low-complexity Serine-rich motif masking in the extreme **C-terminal cytoplasmic tail — residues 375 to 389** — while the seven transmembrane helices and oxytocin-binding pocket align continuously.
 
 ---
 
@@ -126,13 +141,12 @@ To visually compare evolutionary conservation and membrane physicochemical stabi
 - **Visualization 2 — Evolutionary Conservation:** Horizontal bar ranking of pairwise BLASTp sequence identity against Human OXTR differentiated by social behavior category, highlighting **98.97% identity** in Chimpanzee and **89.04% to 93.03% identity** across Leopard, House Mouse, Bottlenose Dolphin, and Guinea Pig.
 - **Visualization 3 — Physicochemical Profile Scatter Plot:** Two-dimensional mapping of **Aliphatic Index** from **107.33 to 110.39** against **GRAVY Score** from **0.473 to 0.536** across taxonomic orders and social categories, illustrating positive hydropathicity and high thermostability across all mammalian lineages.
 
-### 2. What These Visualizations DO Prove
-- **Strong Evolutionary Conservation of Primary Sequence:** Mammalian OXTR maintains **89.04% to 100.00% sequence identity** with an **E-value of 0.0** across primates, rodents, cetaceans, and carnivores, with sequence divergence restricted mainly to the short N-terminal tail while the seven transmembrane helices and oxytocin-binding pocket remain conserved.
-- **Conserved Membrane-Protein Physicochemical Architecture:** All six orthologs retain nearly identical hydrophobic enrichment near 52.20%, basic theoretical isoelectric points from 9.22 to 9.63, positive GRAVY scores, and high aliphatic indices, confirming evolutionary constraint to preserve lipid-bilayer insertion and receptor stability.
+### 2. Table 5 — Critical Scientific Interpretation of Visual Outputs
 
-### 3. What These Visualizations DO NOT Prove
-- **Coding Sequence Conservation Does Not Prove Identical Social Behavior:** High primary sequence similarity does not mean different mammalian species display identical social phenotypes. Notably, the predominantly solitary **Leopard** exhibits **93.03% sequence identity** with Human OXTR — higher than the highly social **Bottlenose Dolphin** at **91.03%** and **House Mouse** at **91.96%**.
-- **Protein Sequence Metrics Do Not Measure Brain Expression or Gene Regulation:** Primary amino acid composition and pairwise homology cannot capture species-specific differences in brain receptor distribution, promoter DNA methylation, transcription factor binding, or neural circuit connectivity that govern social versus solitary behavior.
+| What the Data and Visualizations DO Prove | What the Data and Visualizations DO NOT Prove |
+| :--- | :--- |
+| **1. Strong Coding-Sequence Conservation:** Mammalian OXTR preserves **89.04% to 100.00% amino acid identity** with an **E-value of 0.0** across primates, rodents, carnivores, and cetaceans, with alignment truncation restricted to the extreme C-terminal cytoplasmic tail while the seven transmembrane helices and ligand-binding core remain conserved. | **1. Sequence Conservation Does Not Prove Identical Social Behavior:** High OXTR protein identity does not mean mammalian species display identical social phenotypes. Notably, the predominantly solitary **Leopard** shares **93.03% sequence identity** with Human OXTR — exceeding both the highly social **Bottlenose Dolphin** at **91.03%** and **House Mouse** at **91.96%**. |
+| **2. Uniform Membrane-Protein Architecture:** All six orthologs maintain a stable **~52.20% hydrophobic versus ~47.80% hydrophilic** residue ratio, basic theoretical pI from **9.22 to 9.63**, positive GRAVY scores, and high aliphatic indices, confirming strong purifying selection to preserve phospholipid bilayer integration and receptor stability. | **2. Sequence Metrics Do Not Measure Brain Expression or Epigenetics:** Primary amino acid sequence and physicochemical profiling cannot capture species-specific differences in forebrain receptor density, promoter DNA methylation, transcription factor regulation, or downstream neural circuit connectivity that govern social versus solitary behavior. |
 
 ---
 
@@ -142,7 +156,7 @@ The complete formatted Word deliverable — **`report/SWYNEX_Final_Bioinformatic
 
 ### Key Study Limitations
 1. **Small Taxonomic Sample Size:** Evaluating six mammalian orthologs with a single solitary carnivore benchmark restricts statistical power for formal clade-wide hypothesis testing; expanding future datasets to 20 or more mammalian species would strengthen phylogenetic comparisons.
-2. **Reliance on Predicted RefSeq Annotations:** While Human and House Mouse sequences represent experimentally curated `NP_` entries, the remaining four species rely on automated genome annotation models — `XP_` — which may contain minor N-terminal exon-boundary variations.
+2. **Reliance on Predicted RefSeq Annotations:** While Human and House Mouse sequences represent experimentally curated `NP_` entries, the remaining four species rely on automated genome annotation models — `XP_` — which may contain minor terminal exon-boundary variations.
 3. **Absence of Non-Coding Regulatory and Transcriptomic Data:** Species-specific social behavior depends heavily on cis-regulatory promoter variation, CpG island methylation, and forebrain receptor expression levels rather than coding sequence differences alone.
 
 ---
@@ -184,14 +198,14 @@ SWYNEX-Biological-Dataset-Analysis/
 ## References
 1. Gimpl, G., and Fahrenholz, F. — 2001 — The oxytocin receptor system: structure, function, and regulation. *Physiological Reviews*, 81, 629–683.
 2. Donaldson, Z. R., and Young, L. J. — 2008 — Oxytocin, vasopressin, and the neurogenetics of sociality. *Science*, 322, 900–904.
-3. Sayers, E. W., et al. — 2024 — Database resources of the National Center for Biotechnology Information. *Nucleic Acids Research*, 52, D33–D43.
-4. Gasteiger, E., et al. — 2005 — Protein Identification and Analysis Tools on the ExPASy Server. *The Proteomics Protocols Handbook*, 571–607.
-5. Altschul, S. F., et al. — 1990 — Basic local alignment search tool. *Journal of Molecular Biology*, 215, 403–410.
-6. Jurek, B., and Neumann, I. D. — 2018 — The oxytocin receptor: from intracellular signaling to behavior. *Physiological Reviews*, 98, 1805–1908.
+3. Jurek, B., and Neumann, I. D. — 2018 — The oxytocin receptor: from intracellular signaling to behavior. *Physiological Reviews*, 98, 1805–1908.
+4. Sayers, E. W., et al. — 2024 — Database resources of the National Center for Biotechnology Information. *Nucleic Acids Research*, 52, D33–D43.
+5. Gasteiger, E., et al. — 2005 — Protein Identification and Analysis Tools on the ExPASy Server. *The Proteomics Protocols Handbook*, 571–607.
+6. Altschul, S. F., et al. — 1990 — Basic local alignment search tool. *Journal of Molecular Biology*, 215, 403–410.
 
 ---
 
 ## Author
 **Sampriti Roy**  
-B.Sc. Biotechnology
-Bioinformatics Intern | SWYNEX Technologies
+B.Sc. Biotechnology — Final Year, Panskura Banamali College  
+Bioinformatics Intern, SWYNEX Technologies
